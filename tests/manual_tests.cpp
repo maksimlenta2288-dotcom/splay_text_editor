@@ -57,7 +57,8 @@ void test_boundary() {
     check(!lab5::Insert(nullptr, 0, 'x') && !lab5::Delete(nullptr, 0), "nullptr вместо редактора");
     check(lab5::Get_Index(nullptr, 0) == '\0' && lab5::getLength(nullptr) == 0, "nullptr: чтение");
     check(!lab5::loadText(nullptr, "abc") && lab5::getText(nullptr).empty(), "nullptr: текст");
-    check(lab5::splay(nullptr, 0) == nullptr && lab5::getSize(nullptr) == 0, "splay и size для nullptr");
+    check(lab5::splay(nullptr, 0) == nullptr && lab5::getSize(nullptr) == 0,
+          "splay и size для nullptr");
 
     lab5::loadText(&editor, "");
     check(editor.root == nullptr, "loadText пустой строки");
@@ -71,7 +72,8 @@ void test_boundary() {
 void test_invalid_index() {
     lab5::TextEditor editor = lab5::createEditor();
     lab5::loadText(&editor, "Hello");
-    check(!lab5::Insert(&editor, -1, 'x') && !lab5::Insert(&editor, 6, 'x'), "Insert: индекс вне [0, длина]");
+    check(!lab5::Insert(&editor, -1, 'x') && !lab5::Insert(&editor, 6, 'x'),
+          "Insert: индекс вне [0, длина]");
     check(!lab5::Delete(&editor, -1) && !lab5::Delete(&editor, 5), "Delete: индекс вне текста");
     check(lab5::Get_Index(&editor, -5) == '\0' && lab5::Get_Index(&editor, 5) == '\0',
           "Get_Index: индекс вне текста");
@@ -117,7 +119,8 @@ void test_long_typing() {
     for (int i = 0; i < count; i++) {
         lab5::Insert(&editor, i, 'a' + i % 26);
     }
-    check(lab5::Get_Index(&editor, 0) == 'a' && lab5::Get_Index(&editor, count - 1) == 'a' + (count - 1) % 26,
+    check(lab5::Get_Index(&editor, 0) == 'a' &&
+              lab5::Get_Index(&editor, count - 1) == 'a' + (count - 1) % 26,
           "200 000 символов набраны подряд, чтение с краёв");
     check(lab5::getLength(&editor) == count, "длина после набора");
     lab5::destroyEditor(&editor);

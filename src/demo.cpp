@@ -54,8 +54,8 @@ void runExample() {
     std::cout << "Insert(100, 'x') -> " << toText(Insert(&editor, 100, 'x')) << std::endl;
     std::cout << "Insert(-1, 'x')  -> " << toText(Insert(&editor, -1, 'x')) << std::endl;
     std::cout << "Delete(12)       -> " << toText(Delete(&editor, 12)) << std::endl;
-    std::cout << "Get_Index(-5)    -> "
-              << (Get_Index(&editor, -5) == '\0' ? "нет символа" : "есть") << std::endl;
+    std::cout << "Get_Index(-5)    -> " << (Get_Index(&editor, -5) == '\0' ? "нет символа" : "есть")
+              << std::endl;
     printStep(&editor, "текст не изменился");
     destroyEditor(&editor);
     std::cout << "Delete(0) из пустого текста -> " << toText(Delete(&editor, 0)) << std::endl;
